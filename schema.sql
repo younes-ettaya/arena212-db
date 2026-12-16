@@ -4,8 +4,7 @@ use arena212;
 
 CREATE TABLE jeux (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    titre VARCHAR(255) NOT NULL UNIQUE,
-    genre VARCHAR(255) NOT NULL,
+    titre ENUM('FPS', 'Sport', 'Combat', 'Battle Royale', 'Course', 'MOBA'),
     plateforme ENUM('PC', 'Console', 'Mobile')
 
 );
@@ -23,6 +22,7 @@ CREATE TABLE joueurs (
 );
 
 
+
 CREATE TABLE tournois (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(255) NOT NULL,
@@ -32,15 +32,15 @@ CREATE TABLE tournois (
     prize_pool DECIMAL(10,2) NOT NULL DEFAULT 0 CHECK (prize_pool >= 0),
     statut ENUM('a_venir', 'en_cours', 'termine') NOT NULL DEFAULT 'a_venir',
 
-    FOREIGN KEY (jeu_id) REFERENCES jeux(id) ON DELETE RESTRICT
+    FOREIGN KEY (jeu_id) REFERENCES jeux(id) 
 );
 
 CREATE TABLE inscriptions (
     joueur_id INT NOT NULL,
     tournoi_id INT NOT NULL,
-    date_inscription DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    date_inscription DATETIME DEFAULT CURRENT_TIMESTAMP,
     classement_final INT DEFAULT NULL CHECK (classement_final > 0),
-    points_gagnes INT NOT NULL DEFAULT 0 CHECK (points_gagnes >= 0),
+    points_gagnes INT  DEFAULT 0 CHECK (points_gagnes >= 0),
 
     PRIMARY KEY (joueur_id, tournoi_id),
 
